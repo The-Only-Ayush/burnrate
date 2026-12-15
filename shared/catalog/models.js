@@ -1,3 +1,9 @@
+/**
+ * PLACEHOLDERS. Every 0 and FILL below must be replaced with the value
+ * from the official pricing page before you finish Day 1.
+ * Record the same URL and date in PRICING_SOURCES.md.
+ * @type {import("../types.js").ModelPrice[]}
+ */
 export const MODELS = [
   {
     id: "anthropic/FILL-flagship",
