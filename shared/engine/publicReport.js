@@ -4,7 +4,7 @@
  * Builds the only data a public report link may expose.
  * Email, company, and role are never passed in, so they can't leak from here.
  * @param {string} id
- * @param {ReturnType<import("./report.js").buildReport>} report
+  * @param {ReturnType<typeof import("./report.js").buildReport>} report
  * @param {import("../types.js").WorkloadLine[]} lines
  */
 export function toPublicReport(id, report, lines) {
