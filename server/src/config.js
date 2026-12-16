@@ -15,7 +15,7 @@ export const config = {
   port: num(process.env.PORT, 4000),
   mongoUri: process.env.MONGODB_URI ?? "",
   anthropicKey: process.env.ANTHROPIC_API_KEY ?? "",
-  intakeModelId: process.env.INTAKE_MODEL_ID ?? "",
+    intakeModelId: process.env.INTAKE_MODEL_ID ?? "claude-haiku-5-5",
   dailyCapUsd: num(process.env.INTAKE_DAILY_CAP_USD, 4),
   resendKey: process.env.RESEND_API_KEY ?? "",
   resendFrom: process.env.RESEND_FROM ?? "",

@@ -2,6 +2,7 @@
 import express from "express";
 import helmet from "helmet";
 import { errorHandler } from "./middleware/errors.js";
+import intakeRouter from "./routes/intake.js";
 
 /**
  * Builds the Express app without starting it, so tests can import it
@@ -24,6 +25,8 @@ export function createApp() {
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true });
   });
+
+    app.use("/api/intake", intakeRouter);
 
   app.use(errorHandler);
   return app;
