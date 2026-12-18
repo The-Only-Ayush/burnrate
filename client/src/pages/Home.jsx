@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import WorkloadForm, { newLine } from "../components/WorkloadForm.jsx";
 import Results from "../components/Results.jsx";
+import IntakeBox from "../components/IntakeBox.jsx";
 import { loadLines, saveLines } from "../lib/storage.js";
 
 export default function Home() {
@@ -22,6 +23,11 @@ export default function Home() {
           Describe your LLM workload and see which cheaper models meet the same quality bar.
         </p>
       </header>
+
+      <section aria-labelledby="intake-heading" className="space-y-4">
+        <h2 id="intake-heading" className="text-2xl font-bold">Describe it</h2>
+        <IntakeBox onLines={setLines} />
+      </section>
 
       <section aria-labelledby="form-heading" className="space-y-4">
         <h2 id="form-heading" className="text-2xl font-bold">Your workload</h2>
