@@ -1,11 +1,34 @@
-// client/src/pages/Home.jsx
+
+import { useEffect, useState } from "react";
+import WorkloadForm, { newLine } from "../components/WorkloadForm.jsx";
+import Results from "../components/Results.jsx";
+import { loadLines, saveLines } from "../lib/storage.js";
+
 export default function Home() {
+  const [lines, setLines] = useState(() => {
+    const saved = loadLines();
+    return saved.length > 0 ? saved : [newLine()];
+  });
+
+  useEffect(() => {
+    saveLines(lines);
+  }, [lines]);
+
   return (
-    <main className="mx-auto max-w-3xl p-6">
-      <h1 className="text-3xl font-bold">Burnrate</h1>
-      <p className="mt-2 text-slate-600">
-        Find out which cheaper models meet your quality bar. The workload form comes next.
-      </p>
+    <main className="mx-auto max-w-5xl space-y-10 p-6">
+      <header>
+        <h1 className="text-3xl font-bold">Burnrate</h1>
+        <p className="mt-2 text-slate-600">
+          Describe your LLM workload and see which cheaper models meet the same quality bar.
+        </p>
+      </header>
+
+      <section aria-labelledby="form-heading" className="space-y-4">
+        <h2 id="form-heading" className="text-2xl font-bold">Your workload</h2>
+        <WorkloadForm lines={lines} onChange={setLines} />
+      </section>
+
+      {lines.length > 0 && <Results lines={lines} />}
     </main>
   );
 }
