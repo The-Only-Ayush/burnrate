@@ -4,6 +4,7 @@ import WorkloadForm, { newLine } from "../components/WorkloadForm.jsx";
 import Results from "../components/Results.jsx";
 import IntakeBox from "../components/IntakeBox.jsx";
 import { loadLines, saveLines } from "../lib/storage.js";
+import SaveReport from "../components/SaveReport.jsx";
 
 export default function Home() {
   const [lines, setLines] = useState(() => {
@@ -35,6 +36,8 @@ export default function Home() {
       </section>
 
       {lines.length > 0 && <Results lines={lines} />}
+            {lines.length > 0 && <Results lines={lines} />}
+      {lines.length > 0 && <SaveReport lines={lines} />}
     </main>
   );
 }
